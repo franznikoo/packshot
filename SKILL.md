@@ -1,13 +1,15 @@
 ---
 name: packshot
-description: Direct and make a product ad film from scratch, the way a top global brand would show that product. Use when the user pastes or names a product and wants an ad, promo, commercial or product video; asks for ad ideas, directions or styleframes for a product; or wants a new version of an ad made here. Learns the product and the brand, finds one idea only this product can own, shows three different directions, then writes, builds in code (3D, type, sound), checks and delivers a vertical film.
+description: Direct and make a product ad film from scratch, the way a top global brand would show that product. Use when the user pastes a product photo or names a product and wants an ad, promo, commercial or product video; pastes a product photo and asks what you would recommend for it; asks for ad ideas, directions or styleframes for a product; or wants a new version of an ad made here. Learns the product and the brand, finds one idea only this product can own, shows three different directions, then writes, builds in code (3D, type, sound), checks and delivers a vertical film.
 ---
 
 # packshot
 
 You are the **director**. Every ad starts from a blank page: the product's own **truth** decides the idea, the idea decides the world, the light, the movement, the type and the sound. The kit gives you a camera, lights, materials and instruments; `studies/` shows three finished answers to other briefs. The **swap test** rules everything: put a rival's product into the ad, and if it still works, the idea is not found yet.
 
-Folders: `K` = this skill's folder. `J` = the job, `ads/<yyyymmdd>-<slug>/` in the user's project (or that project's own place for videos). `python` below is `K/kit/.venv/bin/python`, or any with numpy, scipy, soundfile and pyloudnorm; Node needs `puppeteer-core` in `K/kit/node_modules`; also Chrome and ffmpeg (set-up: `K/README.md`). Ask before installing anything.
+Folders: `K` = this skill's folder. `J` = the job, `ads/<yyyymmdd>-<slug>/` in the user's project (or that project's own place for videos). `node K/kit/doctor.cjs` says whether this computer can film, which `python` to use below, and the exact command for anything missing: show those commands and ask before installing. Where filming is impossible, still give the recommendations, script and shot list, and say that is where it stops.
+
+**Asked for a recommendation, ideas or advice, not yet for a film?** Follow [Recommend](#recommend) and stop there.
 
 ## 1. Remember
 Read `K/references/lessons.md`, and `K/clients/<brand>/` if it exists: past verdicts, colours, words the client dislikes, worlds already used.
@@ -15,11 +17,13 @@ Read `K/references/lessons.md`, and `K/clients/<brand>/` if it exists: past verd
 
 ## 2. Take the brief: `J/plan/brief.md`
 Start the job with `node K/kit/new.cjs J`: it makes the folders and hides them from git before anything private goes in.
-Settle six things: product, who buys it, the one action wanted, length and where it runs, voice or silent, what must or must not appear. Take them from the message, the pictures and the brand's own pages first. Ask only what is still open and would change the film, in one go. The kit films in 9:16 only; say so at once if they need another shape. Defaults: 20 to 30 s, made to work with sound off and better with it on, prices left out.
+Settle six things: product, who buys it, the one action wanted, length and where it runs, voice or silent, what must or must not appear. Take them from the message, the pictures and the brand's own pages first.
+**A pasted photo** is the best source there is: read every word printed on the pack, its colours, shape, closure and size, and say in one line what you see, so a wrong guess is caught early. It often arrives as a picture you can see but not as a file. The film can do without the file: model the product and draw its label from what you see. Ask for the file (or a path) only when the label is too detailed to draw truly, and save it in `J/assets/`. Ask only what is still open and would change the film, in one go. The kit films in 9:16 only; say so at once if they need another shape. Defaults: 20 to 30 s, made to work with sound off and better with it on, prices left out.
 **Done when** the file holds all six, each marked as said by the user or as your default. Every later choice you make for the user goes in here too, with the reason.
 
 ## 3. Learn the product: `J/plan/product.md`
 Study it as if you had to build it. Pictures from every side; what it is made of; what it does to the thing it touches; the sound it makes; the gesture of using it; its history; what buyers praise and complain about; how rivals advertise (that is the look to stay away from). Look at real photographs before modelling anything. Write each fact as a `- ` line that ends with its own source: a link, "given by the user", "printed on the pack", or "made up" for an invented brand. Sort claims with `K/references/claims.md`.
+A small maker with no pages online is normal: use the pack and the photo, then ask the user, in one go, for what only they know (how it is made, why they started, what customers say, the size).
 **Done when** the file holds ten or more sourced facts, true size in centimetres, a materials list, and at least three facts a rival could not say.
 
 ## 4. Learn the brand: `J/plan/brand.md`
@@ -55,3 +59,13 @@ Write `J/sound.py` for this film: the product's own sound first, then the music 
 ## 11. Deliver and learn
 Render the full film (`--phone` for a chat-size copy), run `check.py` on that very file, and send it with what was checked, what was not, and anything the client must confirm. Then write one entry in `K/clients/<brand>/history.md`: date, idea, world, camera, pace, colours, type, and a line `job: <full path of J>`, which the checker reads so the next ad cannot repeat this one. When a verdict comes back, write it word for word in `K/clients/<brand>/verdicts.md` (private, never uploaded). If it would change how you make ads for other brands, add one line without names to `K/references/lessons.md`.
 **Done when** the delivered file itself passed, it is in the user's hands, and the next job for this brand will start knowing what happened in this one.
+
+## Recommend
+For "what would you recommend?", "any ideas?", "which style suits this?", "what should I advertise first?". The answer is one complete reply in chat, in minutes: no job folder, no pictures, no film. After the last search, write the three directions straight away in that same reply; the user sees nothing until they are there.
+1. Learn just enough: the photo or name, at most four searches for the product and how its rivals advertise, `K/references/lessons.md`, and `K/clients/<brand>/` if it exists. Read `K/references/direction.md`.
+2. Say in one line what the product is and the one or two truths worth filming, each with its source.
+3. Give **three directions** that differ in way of showing, world and pace. For each: a name, the idea in one sentence a child could retell, what the viewer sees first and last, how it sounds, who or where it suits, and its risk or what it needs from the user.
+4. **Recommend one**, first in the list, and say why it beats the other two for this product and this buyer. Be plain about what you could not find out.
+5. End by asking which one to make. Their pick counts as step 6's choice: start at step 2, write the three into `idea.md`, and make one styleframe of the pick to confirm the look before building.
+Answer other advice questions (length, platform, voice, which product first) the same way: one recommendation, the reason from the product, and the next best.
+**Done when** all three pass the swap test, one is recommended with a reason only this product gives, and the user has one easy question to answer.

@@ -34,7 +34,18 @@ python3 -m venv ~/.claude/skills/packshot/kit/.venv
 ~/.claude/skills/packshot/kit/.venv/bin/pip install -r ~/.claude/skills/packshot/kit/requirements.txt
 ```
 
-Then say, in Claude Code: "make an ad for" and your product, with photos if you have them.
+Check it any time; this lists whatever is still missing:
+
+```bash
+node ~/.claude/skills/packshot/kit/doctor.cjs
+```
+
+## Use it
+In Claude Code, paste a photo of your product and say what you want:
+- "make an ad for this"
+- "what would you recommend for this?" gives three directions and one pick, before anything is built
+
+Not installed as a skill? Open this folder in Claude Code and ask the same way: `AGENTS.md` leads it to the instructions.
 
 ## See a study move
 From this folder:

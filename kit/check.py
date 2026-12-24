@@ -38,6 +38,7 @@ def plan(job):
     cue=json.loads(read(f'{job}/audio/cues.json') or '{}');said=cue.get('said') if cue.get('world')==w else None
     if said is None: note.append('the words in the picture are not checked yet: run cues.cjs');said={'screen':[],'print':[]}
     bad.extend(claims(words(ad)+lines+said['screen']+said['print'],P['product']))
+    if said.get('outside'): note.append('words that never sit inside the safe area, where phone apps cover the picture: '+' | '.join(said['outside'][:8]))
     known=norm(' '.join(lines+words(ad)));odd=[s for s in said['screen'] if norm(s) not in known and not norm(s).isdigit()]
     if odd: bad.append('words in the picture that plan/script.md does not have as a ">" line: '+' | '.join(odd[:8]))
     mine={os.path.realpath(job)}|{os.path.realpath(f'{job}/../{ad["versionOf"]}') for _ in[0] if ad.get('versionOf')}      # a new version of an ad may share its world
