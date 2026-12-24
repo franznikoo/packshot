@@ -60,5 +60,5 @@ WORLDS.name = {
 - Very close to a small thing, lower `STU.cam.near`, tighten the lamp's shadow box and shrink `STU.st.lens`; put them back as the camera leaves.
 - When the idea hides what the product is, hide the parts that give it away until the reveal, and check the first second for them.
 - A cover-up (steam, a wipe, a pass behind something) needs about half a second; longer reads as an empty screen.
-- An end card is still a shot: camera, light and something of the product keep moving until the last picture, with the brand on screen.
+- An end card is a shot like any other: camera, light and something of the product keep moving until the last picture, with the brand on screen. People can read while it moves; `check.py` fails a frame that rests.
 - A string has its own `.at()` in JavaScript; read `ad.json` values by type.

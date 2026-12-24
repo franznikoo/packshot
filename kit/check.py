@@ -76,7 +76,9 @@ def film(job,f):
     note.append('hard cuts at '+(' '.join(f'{t:.2f}' for t in jump) or 'no point')+' (each should be a cut you planned)')
     say=lambda R:', '.join(f'{n:.1f} s from {t:.1f}' for t,n in R);dead=[s for s in quiet(live,fps,.35*60/max(fps,30)) if s[1]>=1.2];calm=[s for s in quiet(d,fps,.35*60/max(fps,30)) if s[1]>=1.2]
     if dead: bad.append('nothing moves anywhere in the picture for '+say(dead))
-    note.append('very little moves for '+say(calm)+': right only if stillness is the idea' if calm else 'the picture never rests for more than a second')
+    why=re.search(r'(?im)^\W*still on purpose:\s*\S',read(f'{job}/plan/shots.md'))
+    if calm and not dead: (note if why else bad).append('very little moves for '+say(calm)+('' if why else ': keep camera, light or the product moving, on the end card too. If stillness is the idea, say so in plan/shots.md on a line "still on purpose: <why>"'))
+    if not calm: note.append('the picture never rests for more than a second')
     if l[:3].mean()<6: bad.append('the film opens on black: the first picture is what people see in a feed')
     if not a: bad.append('there is no sound in the film');return
     e=subprocess.run(['ffmpeg','-hide_banner','-i',f,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr;I,P=(float((re.findall(k,e) or ['-inf'])[-1]) for k in(r'I:\s+(-?[\d.]+|-inf|nan) LUFS',r'Peak:\s+(-?[\d.]+|-inf|nan) dBFS'))
