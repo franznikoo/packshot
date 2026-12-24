@@ -48,5 +48,8 @@ node kit/render.cjs ads/try ads/try/draft.mp4 --fps 30 --spp 8
 ## What stays private
 Every ad folder is made with its own `.gitignore` that hides all of it, in whatever project it sits. In this repository `ads/` and `clients/` (what each client said and has already seen) are ignored too. Pushing with `git add -f` would override that.
 
+## Licence
+[MIT](LICENSE).
+
 ## Third party
 `kit/src/three.js` is [three.js](https://threejs.org), MIT licence, see `kit/src/three-LICENSE.txt`. The brand in the studies, Tala, is made up.
