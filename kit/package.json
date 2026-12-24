@@ -1,0 +1,5 @@
+{
+  "name": "packshot-kit",
+  "private": true,
+  "dependencies": { "puppeteer-core": "^24.10.0" }
+}

@@ -1,0 +1,25 @@
+{
+  "brand": {
+    "name": "Tala",
+    "colors": { "paper": "#f6ead6", "ink": "#2a1610", "accent": "#e4572e", "metal": "#d9a35a" },
+    "places": [],
+    "action": "Keep one in the fridge"
+  },
+  "world": "poster",
+  "hook": [{ "text": "Two p.m.", "at": 0.05 }, { "text": "Eyes closing.", "at": 1 }, { "text": "Four hours left.", "at": 2 }],
+  "times": { "reveal": 3, "revealFor": 3 },
+  "packs": {
+    "original": { "shape": "can", "size": [5.3, 13.5], "color": "#e4572e", "finish": "satin", "wrap": true },
+    "oat": { "shape": "can", "size": [5.3, 13.5], "color": "#f2c879", "finish": "satin", "wrap": true },
+    "coconut": { "shape": "can", "size": [5.3, 13.5], "color": "#2f7f79", "finish": "satin", "wrap": true }
+  },
+  "scenes": [
+    { "pack": "original", "tint": "#f2b84b", "fx": "beans", "fxColor": "#5a2d1a", "seconds": 4,
+      "word": "Cold", "motif": "sun", "lines": [{ "big": "Black", "small": "Cold brew, straight up" }] },
+    { "pack": "oat", "tint": "#e4572e", "fx": "drops", "fxColor": "#fff3dd", "seconds": 4,
+      "word": "Smooth", "motif": "waves", "lines": [{ "big": "Oat", "small": "With oat milk" }] },
+    { "pack": "coconut", "tint": "#7cc4b8", "fx": "ice", "fxColor": "#ffffff", "seconds": 4,
+      "word": "Breezy", "motif": "dots", "lines": [{ "big": "Coconut", "small": "With coconut milk" }] }
+  ],
+  "end": { "logoAt": 2, "buttonAt": 3.5, "seconds": 6.5 }
+}

@@ -1,0 +1,11 @@
+# private: client memory and the ads themselves never leave this machine
+/clients/*
+!/clients/.gitkeep
+/ads/*
+!/ads/.gitkeep
+node_modules
+__pycache__/
+.DS_Store
+*.mp4
+*.wav
+.venv

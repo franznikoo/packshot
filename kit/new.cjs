@@ -1,0 +1,9 @@
+// node kit/new.cjs <job folder> [--study gallery|poster|night]
+// A new ad: its own copy of the engine, so later kit changes never alter a finished ad, and empty places for the work. --study instead sets up one of the worked examples to look at.
+const fs=require('fs'),path=require('path');const[job,flag,study]=process.argv.slice(2),K=__dirname,R=path.join(K,'..'),die=m=>{console.error('FAIL '+m);process.exit(1);};
+if(!job)die('usage: new.cjs <job folder> [--study gallery|poster|night]');if(fs.existsSync(path.join(job,'ad.json')))die('that folder already holds an ad: '+job);if(flag&&!fs.existsSync(path.join(R,'studies',study||'-','world.js')))die('no such study: '+study);
+for(const d of['src','worlds','plan','assets','audio','stills','renders'])fs.mkdirSync(path.join(job,d),{recursive:true});fs.cpSync(path.join(K,'src'),path.join(job,'src'),{recursive:true});fs.copyFileSync(path.join(K,'index.html'),path.join(job,'index.html'));
+const w=(f,s)=>fs.writeFileSync(path.join(job,f),s);w('.gitignore','# client material: delete this file only if the whole ad may be published\n*\n');
+if(flag){const s=path.join(R,'studies',study),x=path.join(R,'studies/cold-brew');fs.copyFileSync(path.join(s,'world.js'),path.join(job,'worlds',study+'.js'));const join=(f,...p)=>w(f,p.map(q=>fs.readFileSync(q,'utf8')).join('\n'));join('sound.py',path.join(s,'sound.py'),path.join(x,'effects.py'));join('labels.js',path.join(x,'labels.js'),path.join(x,'shared.js'));w('ad.json',fs.readFileSync(path.join(x,'ad.json'),'utf8').replace(/"world": "\w+"/,`"world": "${study}"`));}
+else{w('ad.json',JSON.stringify({brand:{name:'',colors:{},places:[],action:''},world:'',packs:{}},null,2)+'\n');w('labels.js',"'use strict';\nwindow.LABELS={};\n");w('sound.py','"""What this ad sounds like, and why."""\nfrom mix import *\ndef music(J,B): ...\ndef effects(J,B): ...\n');}
+console.log('ready: '+job);
